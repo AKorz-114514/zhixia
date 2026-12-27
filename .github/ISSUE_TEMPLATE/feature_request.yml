@@ -1,0 +1,31 @@
+name: 功能建议
+description: 提出体验、插件、文档或功能改进
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法
+      description: 可以附插件接口或用户流程示意。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及区域
+      options:
+        - 导入/解析
+        - 阅读/编辑
+        - 检索/知识地图
+        - 测验/复习
+        - AI Provider
+        - 插件扩展
+        - 导出
+        - 安全/隐私
+        - 文档/发布
+        - 其他

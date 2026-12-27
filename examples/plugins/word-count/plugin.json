@@ -1,0 +1,18 @@
+{
+  "id": "word-count",
+  "name": "字数统计",
+  "version": "1.0.0",
+  "description": "统计当前笔记的中英文字符、词数、段落与预计阅读时间。",
+  "author": "Zhixia",
+  "homepage": "https://github.com/zhixia-app/zhixia-plugins",
+  "apiVersion": "1",
+  "entry": "main.mjs",
+  "commands": [
+    {
+      "id": "count-current-note",
+      "title": "统计当前笔记字数",
+      "description": "读取当前笔记，输出统计结果，并可在确认后把统计摘要追加为新版本。",
+      "needsNote": true
+    }
+  ]
+}

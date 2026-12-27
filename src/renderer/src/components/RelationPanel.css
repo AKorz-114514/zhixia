@@ -1,0 +1,330 @@
+/* 关联面板：仅作用于 .relation-card 内部，避免影响其他子代理的样式。 */
+
+.relation-card .rel-empty {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #7c867d;
+}
+
+.relation-card .rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.relation-card .rel-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.relation-card .rel-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.relation-card .rel-type {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.relation-card .rel-target {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #33494b;
+  overflow-wrap: anywhere;
+}
+
+.relation-card .rel-target.missing {
+  color: #8b8676;
+  font-style: italic;
+}
+
+.relation-card .rel-origin {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #9a9483;
+}
+
+.relation-card .rel-del {
+  flex: none;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9a9a8c;
+  font-size: 11px;
+  line-height: 1.4;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.relation-card .rel-del:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.relation-card .rel-incoming {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #8b8676;
+}
+
+.relation-card .rel-add {
+  margin-top: 10px;
+  gap: 5px;
+}
+
+.relation-card .rel-form {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.relation-card .rel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.relation-card .rel-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.relation-card .rel-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #6c756f;
+  letter-spacing: 0.02em;
+}
+
+.relation-card .rel-text-btn {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: 10.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.relation-card .rel-text-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.relation-card .rel-search {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.relation-card .rel-search::placeholder {
+  color: #a6a89d;
+}
+
+.relation-card .rel-search:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 95, 102, 0.12);
+}
+
+.relation-card .rel-search:disabled {
+  background: var(--surface-soft);
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.relation-card .rel-state {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #8b8a7d;
+}
+
+.relation-card .rel-state .spinner-wrap {
+  font-size: 11px;
+  color: #8b8a7d;
+}
+
+.relation-card .rel-loading {
+  margin-top: 8px;
+}
+
+.relation-card .rel-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 176px;
+  padding: 2px;
+  overflow-y: auto;
+  border-radius: 8px;
+  scrollbar-width: thin;
+}
+
+.relation-card .rel-candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.8);
+  color: inherit;
+  text-align: left;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.relation-card .rel-candidate:hover:not(:disabled) {
+  border-color: #bfb195;
+  background: #fff;
+}
+
+.relation-card .rel-candidate[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.relation-card .rel-candidate:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.relation-card .rel-candidate-title {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.relation-card .rel-candidate-meta {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #9a9483;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.relation-card .rel-selected {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+
+.relation-card .rel-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.relation-card .rel-type-chip {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  line-height: 1.45;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.relation-card .rel-type-chip:hover:not(:disabled) {
+  border-color: #bfb195;
+  background: #fff;
+}
+
+.relation-card .rel-type-chip[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+.relation-card .rel-type-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.relation-card .rel-type-hint {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #9a9483;
+}
+
+.relation-card .rel-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid #efd0c8;
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: #8a3b31;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.relation-card .rel-error .rel-text-btn {
+  color: #8a3b31;
+  text-decoration: underline;
+}
+
+.relation-card .rel-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.relation-card .rel-hint {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #9a9483;
+}
+
+.relation-card .rel-form-actions .btn:disabled {
+  opacity: 0.55;
+}

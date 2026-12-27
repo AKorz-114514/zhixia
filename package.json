@@ -1,0 +1,151 @@
+{
+  "name": "zhixia",
+  "version": "1.1.0",
+  "private": true,
+  "description": "知匣 — 本地优先的 AI 知识笔记桌面应用",
+  "main": "./out/main/index.js",
+  "author": "Zhixia",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --pool=threads",
+    "test:watch": "vitest --pool=threads",
+    "spike:fts5": "node spikes/fts5-bench.ts --notes 2000 --blocks 50",
+    "spike:deepseek": "tsx spikes/deepseek-smoke.ts",
+    "spike:deepseek-tools": "tsx spikes/deepseek-tools-smoke.ts",
+    "build:launcher": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-launcher.ps1",
+    "package": "npm run build && npm run build:launcher && electron-builder --win --x64",
+    "package:dir": "npm run build && npm run build:launcher && electron-builder --win --x64 --dir",
+    "package:nsis": "npm run build && npm run build:launcher && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "@napi-rs/canvas": "1.2.1",
+    "docx": "9.18.0",
+    "jsdom": "31.3.0",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "3.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitejs/plugin-react-swc": "4.3.3",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "build": {
+    "appId": "com.zhixia.app",
+    "productName": "知匣",
+    "executableName": "zhixia",
+    "asar": true,
+    "npmRebuild": false,
+    "electronVersion": "45.8.2",
+    "electronDist": "node_modules/electron/dist",
+    "afterPack": "./scripts/after-pack.cjs",
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "src/core/importers/local-ocr-script.ps1",
+        "to": "ocr/local-ocr-script.ps1"
+      },
+      {
+        "from": "examples/plugins",
+        "to": "plugins-examples"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "launcher",
+        "to": "."
+      },
+      {
+        "from": "使用说明.txt",
+        "to": "."
+      },
+      {
+        "from": "README.md",
+        "to": "docs/README.md"
+      },
+      {
+        "from": "CHANGELOG.md",
+        "to": "CHANGELOG.md"
+      },
+      {
+        "from": "CONTRIBUTING.md",
+        "to": "CONTRIBUTING.md"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "docs/PLUGIN_API.md",
+        "to": "docs/PLUGIN_API.md"
+      },
+      {
+        "from": "docs/SECURITY.md",
+        "to": "docs/SECURITY.md"
+      },
+      {
+        "from": "docs/RELEASE.md",
+        "to": "docs/RELEASE.md"
+      },
+      {
+        "from": "docs/ARCHITECTURE.md",
+        "to": "docs/ARCHITECTURE.md"
+      },
+      {
+        "from": "docs/USER_GUIDE.md",
+        "to": "docs/USER_GUIDE.md"
+      },
+      {
+        "from": "docs/FEATURE_CHECKLIST.md",
+        "to": "docs/FEATURE_CHECKLIST.md"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Dependencies and build output
+node_modules/
+out/
+dist/
+dist-*/
+release/
+archive/
+历史版本/
+
+# Runtime data, secrets, user notes and exports
+.data/
+.data-*/
+data/
+知匣-win-x64-*/
+*.not
+secrets.json
+settings.json
+workbuddy-*.json
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+
+# Developer screenshots, logs and temporary packages
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.svg
+/*.zip
+*.log
+.npm-cache/
+.electron-cache/
+coverage/
+test-results/
+playwright-report/
+
+# Internal development records (keep public docs clean)
+docs/internal/
+spikes/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
