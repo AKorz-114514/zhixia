@@ -31,11 +31,11 @@ Windows 可能显示“Windows 保护了你的电脑”或“未知发布者”�
 
 ## 校验
 
-本次交付的 ZIP 文件名为 `知匣-win-x64-1.1.0.zip`。为避免 ZIP 内的发布说明反向影响自身哈希，
+本次交付的 ZIP 文件名为 `zhixia-win-x64-1.1.0.zip`。为避免 ZIP 内的发布说明反向影响自身哈希，
 ZIP 的大小与 SHA-256 记录在发布页随附的 `SHA256SUMS.txt` 中；校验命令：
 
 ```powershell
-Get-FileHash .\知匣-win-x64-1.1.0.zip -Algorithm SHA256
+Get-FileHash .\zhixia-win-x64-1.1.0.zip -Algorithm SHA256
 ```
 
 构建与验证基线：Electron 45.8.2、Windows x64、40 个测试文件 / 645 项测试通过、TypeScript 类型检查通过、`electron-vite` 生产构建通过。发布前从干净 `dist-release\win-unpacked` 启动并验证核心界面、原生 `.exe` 启动器、插件 API、站点账号设置与 WorkBuddy 配置入口；真实中转 Provider 使用用户提供的 OpenAI 兼容网关做过连接与出题验证。

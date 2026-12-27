@@ -20,7 +20,7 @@
 
 ### 下载便携版
 
-1. 从 [GitHub Releases](https://github.com/AKorz-114514/zhixia/releases) 下载 `知匣-win-x64-1.1.0.zip` 并**完整解压**到一个普通可写目录，不要直接在压缩包里运行。
+1. 从 [GitHub Releases](https://github.com/AKorz-114514/zhixia/releases) 下载 `zhixia-win-x64-1.1.0.zip` 并**完整解压**到一个普通可写目录，不要直接在压缩包里运行。
 2. 直接双击 `zhixia.exe`（原生启动器，会自动找到 `zhixia-app.exe`）。
 3. 如果 Windows 显示“Windows 保护了你的电脑”，请确认文件来源后选择“更多信息 → 仍要运行”。发布包没有代码签名证书，该提示可能出现在 SmartScreen 或企业安全策略下。
 4. `zhixia.exe` 会清除可能继承的 `ELECTRON_RUN_AS_NODE`，优先以正常 Chromium 沙箱启动；若检测到进程未能启动，会自动重试兼容模式（`--no-sandbox --disable-gpu`，会降低沙箱强度）。`启动知匣.cmd` 仍是等价备用入口。
